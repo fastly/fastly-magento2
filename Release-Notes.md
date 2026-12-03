@@ -1,5 +1,9 @@
 # Fastly_Cdn Release Notes
 
+## 1.2.252
+
+- Update netacea_integration.json to v5.17.3 https://github.com/fastly/fastly-magento2/pull/838
+
 ## 1.2.251
 
 - Prevent cache header override introduced by "around" plugin https://github.com/fastly/fastly-magento2/pull/835

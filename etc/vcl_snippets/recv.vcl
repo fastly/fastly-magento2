@@ -149,15 +149,15 @@
         set req.url = querystring.regfilter(req.url, {"^(####QUERY_PARAMETERS####)$"});
     }
 
-    # Pass on checkout URLs. Because it's a snippet we want to execute this after backend selection so we handle it
-    # in the request condition
-    if (!req.http.x-long-cache && req.url ~ "/(checkout|customer/section/load)") {
-        set req.http.x-pass = "1";
     # Pass all admin actions
     # ####ADMIN_PATH#### is replaced with value of frontName from app/etc/env.php
-    } else if ( req.url ~ "^/(index\.php/)?####ADMIN_PATH####/" ) {
+    if ( req.url ~ "^/(index\.php/)?####ADMIN_PATH####/" ) {
         set req.http.x-pass = "1";
         set req.http.magento-admin-path = "1";
+    # Pass on checkout URLs. Because it's a snippet we want to execute this after backend selection so we handle it
+    # in the request condition
+    } else if (!req.http.x-long-cache && req.url ~ "/(checkout|customer/section/load)") {
+        set req.http.x-pass = "1";
     } else {
         # Sort the query arguments to increase cache hit ratio with query arguments that
         # may be out od order. In case you want to restore the unsorted URL add a snippet

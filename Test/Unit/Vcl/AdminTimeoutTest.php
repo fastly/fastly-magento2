@@ -8,24 +8,45 @@ class AdminTimeoutTest extends TestCase
 {
     public function testAdminClassificationPrecedesStorefrontCheckoutPass(): void
     {
-        $source = file_get_contents(dirname(__DIR__, 3) . '/etc/vcl_snippets/recv.vcl');
-        $adminCondition = 'req.url ~ "^/(index\.php/)?####ADMIN_PATH####/"';
-        $checkoutCondition = '!req.http.x-long-cache && req.url ~ "/(checkout|customer/section/load)"';
+        $path = dirname(__DIR__, 3) . '/etc/vcl_snippets/recv.vcl';
+        $source = file_get_contents($path);
+        self::assertIsString($source, 'Unable to read ' . $path);
+
+        $adminCondition = self::whitespaceTolerant('req.url ~ "^/(index\.php/)?####ADMIN_PATH####/"');
+        $checkoutCondition = self::whitespaceTolerant(
+            '!req.http.x-long-cache && req.url ~ "/(checkout|customer/section/load)"'
+        );
 
         self::assertSame(1, preg_match(
-            '~if\s*\(\s*' . preg_quote($adminCondition, '~') . '\s*\)\s*\{([^}]*)\}~s',
+            '@if\s*\(\s*' . $adminCondition . '\s*\)\s*\{([^}]*)\}@s',
             $source,
             $adminBranch,
             PREG_OFFSET_CAPTURE
-        ));
-        $checkoutPosition = strpos($source, $checkoutCondition);
-        self::assertNotFalse($checkoutPosition);
+        ), 'Admin path condition not found in recv.vcl.');
+        self::assertSame(1, preg_match(
+            '@' . $checkoutCondition . '@',
+            $source,
+            $checkoutMatch,
+            PREG_OFFSET_CAPTURE
+        ), 'Storefront checkout pass condition not found in recv.vcl.');
         self::assertLessThan(
-            $checkoutPosition,
+            $checkoutMatch[0][1],
             $adminBranch[0][1],
             'Admin classification must precede the storefront checkout pass condition.'
         );
-        self::assertStringContainsString('set req.http.x-pass = "1";', $adminBranch[1][0]);
-        self::assertStringContainsString('set req.http.magento-admin-path = "1";', $adminBranch[1][0]);
+        self::assertMatchesRegularExpression('@set\s+req\.http\.x-pass\s*=\s*"1"\s*;@', $adminBranch[1][0]);
+        self::assertMatchesRegularExpression(
+            '@set\s+req\.http\.magento-admin-path\s*=\s*"1"\s*;@',
+            $adminBranch[1][0]
+        );
+    }
+
+    private static function whitespaceTolerant(string $condition): string
+    {
+        $tokens = preg_split('/\s+/', trim($condition));
+
+        return implode('\s*', array_map(function (string $token): string {
+            return preg_quote($token, '@');
+        }, $tokens));
     }
 }

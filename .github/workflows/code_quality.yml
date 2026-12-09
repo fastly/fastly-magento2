@@ -109,8 +109,8 @@ jobs:
           composer config --json audit.ignore '{
           "PKSA-7h5p-prw9-w5nr": "advisory is time complexity related, low impact for our scenario",
           "PKSA-xwpn-zs9j-6wy5": "advisory is related to recursion in parser, low impact for our scenario",
-          "PKSA-w9tt-7782-78jx": "advisory is related topath traversal, low impact for our scenario",
-          "PKSA-sf9j-1gs7-xzvx": "advisory is time complexity related, low impact for our scenario"
+          "PKSA-w9tt-7782-78jx": "advisory is related to path traversal, low impact for our scenario",
+          "PKSA-sf9j-1gs7-xzvx": "advisory is time complexity related, low impact for our scenario",
           "PKSA-v91r-5yvq-6fb3": "Ignore jwt token audit, related to time complexity and algorithm",
           "PKSA-nw7t-jkd4-nbqj": "Ignore jwt token audit, related to time complexity and algorithm",
           "PKSA-vc9n-yswj-ynsd": "Ignore jwt token audit, related to time complexity and algorithm",

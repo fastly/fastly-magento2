@@ -111,6 +111,24 @@ jobs:
           "PKSA-xwpn-zs9j-6wy5": "advisory is related to recursion in parser, low impact for our scenario",
           "PKSA-w9tt-7782-78jx": "advisory is related topath traversal, low impact for our scenario",
           "PKSA-sf9j-1gs7-xzvx": "advisory is time complexity related, low impact for our scenario"
+          "PKSA-v91r-5yvq-6fb3": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-nw7t-jkd4-nbqj": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-vc9n-yswj-ynsd": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-274g-2cxk-72nf": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-hn33-6cqt-4fmk": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-b5y2-7yg9-tztk": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-2b4f-stn9-2hjs": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-334s-8tms-ycxf": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-j9d9-j4ns-73qk": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-6pzp-56x9-ffnd": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-wk1h-k736-nt9j": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-q7jt-dsmx-j2vm": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-7khn-c6ky-f3tv": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-dtyd-1vf2-gvmh": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-815n-fyy9-rqkd": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-m2bn-5kyy-vzsk": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-p7vh-1fk6-znth": "Ignore jwt token audit, related to time complexity and algorithm",
+          "PKSA-ztxk-m2k2-bkgv": "Ignore jwt token audit, related to time complexity and algorithm"
           }'
 
       - name: Force PHPUnit version

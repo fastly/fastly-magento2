@@ -344,7 +344,7 @@ class FrontControllerPlugin
             if ($flagDir->isExist('.maintenance.ip')) {
                 $temp = $flagDir->readFile('.maintenance.ip');
                 $allowedIps = array_map('trim', explode(',', $temp));
-                $allowedIps = array_filter($allowedIps, 'strlen');
+                $allowedIps = array_values(array_filter($allowedIps, 'strlen'));
                 $this->cache->save(json_encode($allowedIps), $tag, []);
             }
         }

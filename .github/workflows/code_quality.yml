@@ -131,6 +131,9 @@ jobs:
           "PKSA-ztxk-m2k2-bkgv": "Ignore jwt token audit, related to time complexity and algorithm"
           }'
 
+      - name: Update packages affected by security advisories
+        run: composer require "predis/predis:3.8.1 as 2.0"
+
       - name: Force PHPUnit version
         if: matrix.phpunit != ''
         run: composer require --no-install --dev "phpunit/phpunit:${{ matrix.phpunit }}"
